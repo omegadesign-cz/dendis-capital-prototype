@@ -1,0 +1,494 @@
+/* =========================================================
+   Dendis Capital – homepage (Figma: hp 712:2047, 1710 px)
+   ========================================================= */
+
+@font-face {
+  font-family: "Dendis Display";
+  src: url("fonts/DendisDisplay.woff2") format("woff2"),
+       url("fonts/DendisDisplay.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* animatable custom props for gradient borders */
+@property --ga  { syntax: "<angle>";      inherits: false; initial-value: 148.2deg; }
+@property --s1  { syntax: "<percentage>"; inherits: false; initial-value: 2.7%; }
+@property --s2  { syntax: "<percentage>"; inherits: false; initial-value: 45.7%; }
+@property --s3  { syntax: "<percentage>"; inherits: false; initial-value: 97.9%; }
+@property --s4  { syntax: "<percentage>"; inherits: false; initial-value: 138.3%; }
+
+:root {
+  --c-600: #7A55D6;
+  --c-800: #50378D;
+  --c-black: #100E15;
+  --c-white: #FFFFFF;
+  --c-lav: #E3E3FC;
+
+  --f-display: "Dendis Display", "Funnel Display", sans-serif;
+  --f-fdisplay: "Funnel Display", sans-serif;
+  --f-sans: "Funnel Sans", sans-serif;
+
+  --container: 1320px;
+  --design: 1710px;
+  --vw: 100vw;                                  /* JS sets real width w/o scrollbar */
+  --bleed: max(var(--vw), var(--design));       /* full-bleed background width */
+
+  --ease-out: cubic-bezier(.16, 1, .3, 1);      /* expo-ish out */
+  --ease-figma-slow: cubic-bezier(.6, 0, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #fff;
+  color: var(--c-black);
+  font-family: var(--f-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+p, h1, h2, h3 { margin: 0; font-weight: inherit; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img { display: block; }
+
+.page { position: relative; overflow-x: clip; isolation: isolate; }
+.container { position: relative; z-index: 1; width: var(--container); margin: 0 auto; }
+
+/* full-bleed absolutely positioned background helper */
+.bleed, .teaser__bg, .story__bg, .footer__bg {
+  position: absolute;
+  left: 50%;
+  width: var(--bleed);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Typography ---------- */
+.h1 {
+  font-family: var(--f-display); font-weight: 600;
+  font-size: 96px; line-height: 1.1; color: #fff;
+  text-align: center; white-space: nowrap;
+}
+.h2 {
+  font-family: var(--f-display); font-weight: 600;
+  font-size: 72px; line-height: 1.1; color: #000;
+}
+.eyebrow {
+  font-family: var(--f-fdisplay); font-weight: 300;
+  font-size: 18px; line-height: 1.2; color: var(--c-800); opacity: .96;
+}
+.eyebrow--600 { color: var(--c-600); }
+.perex { font-family: var(--f-sans); font-weight: 300; font-size: 18px; line-height: 1.5; }
+
+/* ---------- Gradient border (Figma GRADIENT_LINEAR strokes) ---------- */
+.gb { position: relative; }
+.gb::before,
+.btn::before,
+.btn-arrow::before,
+.glass::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: var(--bw, 1px);
+  background: var(--stroke);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* ---------- Button (component "button", hover = Variant2) ---------- */
+.btn {
+  --stroke: linear-gradient(var(--ga), #fff var(--s1), var(--c-600) var(--s2), var(--c-lav) var(--s3), #fff var(--s4));
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 21px 25px;               /* 20/24 + 1px stroke (Figma inside stroke adds to size) */
+  border-radius: 64px;
+  background: rgba(255,255,255,.2);
+  font-family: var(--f-sans); font-weight: 600; font-size: 16px; line-height: 1;
+  white-space: nowrap;
+  --ga: 148.2deg; --s1: 2.7%; --s2: 45.7%; --s3: 97.9%; --s4: 138.3%;
+  transition: --ga 1.25s var(--ease-figma-slow), --s1 1.25s var(--ease-figma-slow),
+              --s2 1.25s var(--ease-figma-slow), --s3 1.25s var(--ease-figma-slow),
+              --s4 1.25s var(--ease-figma-slow);
+}
+.btn:hover, .btn:focus-visible { --ga: 313.1deg; --s1: 1.3%; --s2: 37%; --s3: 80.2%; --s4: 112.6%; }
+.btn--light { color: #fff; }
+.btn--dark  { color: var(--c-black); }
+
+/* ---------- Round arrow buttons ---------- */
+.btn-arrow {
+  --bw: 2px;
+  --ga: 153.4deg; --s1: -3.8%; --s2: 38.7%; --s3: 90.4%; --s4: 130.4%;
+  --stroke: linear-gradient(var(--ga), #fff var(--s1), var(--c-600) var(--s2), var(--c-lav) var(--s3), #fff var(--s4));
+  position: relative; flex: none;
+  width: 64px; height: 64px; border-radius: 64px;
+  display: flex; align-items: center; justify-content: center;
+  transition: --ga 1.25s var(--ease-figma-slow), --s1 1.25s var(--ease-figma-slow),
+              --s2 1.25s var(--ease-figma-slow), --s3 1.25s var(--ease-figma-slow),
+              --s4 1.25s var(--ease-figma-slow);
+}
+.btn-arrow img { width: 16.25px; height: 16.25px; transition: transform .5s var(--ease-out); }
+.btn-arrow--prev img { transform: rotate(-135deg); }
+.btn-arrow--next img { transform: rotate(45deg); }
+.btn-arrow:hover { --ga: 318.4deg; --s1: 1.3%; --s2: 37%; --s3: 80.2%; --s4: 112.6%; }
+.btn-arrow--prev:hover img { transform: translateX(-3px) rotate(-135deg); }
+.btn-arrow--next:hover img { transform: translateX(3px) rotate(45deg); }
+
+.btn-arrow--glass {
+  --bw: 1px;
+  --ga: 135deg; --s1: .3%; --s2: 34.4%; --s3: 66.6%; --s4: 100.3%;
+  --stroke: linear-gradient(var(--ga), #fff var(--s1), rgba(255,255,255,0) var(--s2), rgba(255,255,255,.5) var(--s3), #fff var(--s4));
+  background: rgba(255,255,255,.2);
+}
+
+/* ---------- Glass box / cards ---------- */
+.glass {
+  --stroke: linear-gradient(126.4deg, #fff .6%, var(--c-lav) 48.5%, #fff 98.7%);
+  position: relative;
+  border-radius: 32px;
+  background:
+    radial-gradient(closest-side, rgba(255,255,255,0), rgba(255,255,255,.5)),
+    rgba(159,159,159,.07);
+  box-shadow: 0 0 50px rgba(0,0,0,.03);
+}
+
+/* WebGL shader backgrounds (shaders.js) – CSS image stays as fallback */
+.shader-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.teaser__bg.has-shader::before { display: none; }
+.story__bg.has-shader, .benefits__bg.has-shader { background: none; }
+
+/* =========================================================
+   NAVBAR – Default ↔ Variant2/3 (500 ms)
+   ========================================================= */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  height: 100px;
+  display: flex; align-items: flex-end; justify-content: center;
+  pointer-events: none;
+}
+.nav__bar {
+  pointer-events: auto;
+  position: relative;
+  width: var(--container);
+  height: 100px;
+  padding: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  border-radius: 24px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  box-shadow: 0 0 50px rgba(0,0,0,0);
+  transition: height .5s var(--ease-figma-slow), padding .5s var(--ease-figma-slow),
+              background-color .5s var(--ease-figma-slow), border-color .5s var(--ease-figma-slow),
+              box-shadow .5s var(--ease-figma-slow), backdrop-filter .5s var(--ease-figma-slow);
+}
+.nav__bar::after { /* radial overlay of the glass variant (opacity 7%) */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,255,255,.0525), rgba(255,255,255,.07));
+  opacity: 0; transition: opacity .5s var(--ease-figma-slow);
+}
+.nav.is-compact .nav__bar {
+  height: 80px;
+  padding: 0 32px;
+  background-color: rgba(255,255,255,.14);          /* lighter glass (Ivo) – Figma had .5 */
+  box-shadow: 0 0 50px rgba(0,0,0,.03);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+          backdrop-filter: blur(20px) saturate(160%);
+}
+.nav.is-compact .nav__bar::after { opacity: 1; }
+/* progressive "reflection" border – strong in places, invisible elsewhere (like the buttons) */
+.nav__bar::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(100deg,
+    rgba(255,255,255,.95) 0%, rgba(122,85,214,.45) 7%, rgba(227,227,252,.25) 14%, rgba(255,255,255,0) 22%,
+    rgba(255,255,255,0) 52%, rgba(227,227,252,.7) 70%, rgba(255,255,255,.95) 77%,
+    rgba(122,85,214,.4) 84%, rgba(255,255,255,0) 94%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; transition: opacity .5s var(--ease-figma-slow);
+}
+.nav.is-compact .nav__bar::before { opacity: 1; }
+
+.logo { position: relative; display: block; width: 190px; height: 32px; flex: none; }
+.logo__word, .logo__inner, .logo__mark { position: absolute; display: block; }
+.logo__word  { left: 19.39%; top: 16%;     right: 0;      bottom: 16.68%; }
+.logo__inner { left: 2.09%;  top: 12.16%;  right: 86.51%; bottom: 20.15%; }
+.logo__mark  { left: 0;      top: -0.27%;  right: 84.42%; bottom: 7.73%; }
+.logo img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .5s var(--ease-figma-slow); }
+.logo .is-dark { opacity: 0; }
+.nav.is-dark .logo .is-dark { opacity: 1; }
+.nav.is-dark .logo .is-white { opacity: 0; }
+
+.nav__links { display: flex; align-items: center; gap: 24px; }
+.nav__links a, .nav__lang {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-fdisplay); font-weight: 400; font-size: 16px; line-height: normal;
+  color: #fff; white-space: nowrap;
+  transition: color .5s var(--ease-figma-slow), opacity .3s;
+}
+.nav__links a:hover { opacity: .7; }
+.nav.is-dark .nav__links a, .nav.is-dark .nav__lang { color: var(--c-black); }
+
+/* =========================================================
+   TEASER
+   ========================================================= */
+.teaser { position: relative; height: 1026px; overflow: hidden; }
+.teaser__bg { top: 0; height: 100%; overflow: hidden; }
+.teaser__bg::before {
+  content: ""; position: absolute;
+  left: -9.55%; top: -16.08%; width: 119.1%; height: 116.06%;
+  background: url("assets/teaser.png") 0 0 / 100% 100% no-repeat;
+}
+.teaser__bg::after {
+  content: ""; position: absolute; inset: 0;
+  /* soft hand-off into the next section, starting low enough to keep the glow "hill" visible */
+  background: linear-gradient(to bottom,
+    rgba(255,255,255,0) 80%, rgba(255,255,255,.03) 84%, rgba(255,255,255,.1) 88%,
+    rgba(255,255,255,.24) 91.5%, rgba(255,255,255,.45) 94.5%, rgba(255,255,255,.7) 97%,
+    rgba(255,255,255,.9) 99%, #fff 100%);
+}
+.teaser__inner {
+  height: 100%;
+  padding: 100px 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+}
+.teaser__perex {
+  width: 692px; text-align: center; color: #fff;
+  font-weight: 300; font-size: 18px; line-height: 1.5;
+}
+
+/* =========================================================
+   NUMBERS
+   ========================================================= */
+.numbers { position: relative; padding: 64px 0; }
+.numbers__inner { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.num { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: center; }
+.num__in { display: flex; flex-direction: column; gap: 10px; line-height: 1.1; }
+.num__val { font-family: var(--f-fdisplay); font-weight: 400; font-size: 48px; color: var(--c-black); opacity: .96; }
+.num__lbl { font-family: var(--f-sans); font-weight: 300; font-size: 18px; color: rgba(16,14,21,.5); opacity: .96; }
+.num__div {
+  flex: none; width: 1px; height: 42px;
+  background: linear-gradient(to bottom, rgba(122,85,214,0), rgba(122,85,214,.3) 50%, rgba(122,85,214,0));
+}
+
+/* =========================================================
+   STORY
+   ========================================================= */
+.story { position: relative; padding: 128px 0; }
+.story__bg {
+  top: 492px; height: 1849px;           /* Figma 712:2048 incl. 20px layer blur */
+  background: url("assets/bg-story.png") 0 0 / 100% 100% no-repeat;
+}
+.story__inner { display: grid; grid-template-columns: minmax(0,1fr); row-gap: 96px; }
+.story__title { display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
+.story__title .h2 { opacity: .96; white-space: nowrap; }
+.story__text { display: flex; flex-direction: column; align-items: flex-end; }
+.story__text-in { display: flex; flex-direction: column; gap: 64px; align-items: flex-start; }
+.story__text .perex { width: 541px; color: #000; }
+
+/* =========================================================
+   TAGS – rotating wheel
+   ========================================================= */
+.tags { position: relative; padding: 128px 0; border-radius: 32px; }
+.tags__inner { height: 650px; display: flex; align-items: center; justify-content: flex-end; }
+
+.wheel { position: absolute; left: 284px; top: -35px; width: 311.2px; height: 719px; }
+.wheel__arc { position: absolute; left: -0.4px; top: 0; width: 123.711px; height: 719.582px; }
+.wheel__labels { position: absolute; left: 100px; top: 14px; width: 300.43px; height: 721.46px; }
+.wheel__label {
+  position: absolute; left: 0; top: 0; height: 62.77px;
+  font-family: var(--f-display); font-weight: 600; font-size: 40px; line-height: 1.2;
+  color: #000; white-space: nowrap;
+  transform-origin: 50% 31.385px;
+  cursor: pointer;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+.tags__right { position: relative; width: 586px; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.tags__box { padding: 65px; overflow: hidden; }
+.tags__head { display: flex; align-items: flex-start; justify-content: space-between; }
+.tags__title {
+  font-family: var(--f-display); font-weight: 600; font-size: 48px; line-height: 1.2;
+  color: var(--c-black); white-space: nowrap;
+}
+.tags__btns { display: flex; gap: 12px; }
+.tags__fade, .tags__title { transition: opacity .35s ease, transform .35s ease, filter .35s ease; }
+.tags__box.is-switching .tags__fade,
+.tags__box.is-switching .tags__title { opacity: 0; filter: blur(4px); }
+.tags__fade { display: flex; flex-direction: column; gap: 24px; margin-top: 24px; }
+.tags__text { font-weight: 300; font-size: 18px; line-height: 1.5; color: #000; }
+.tags__logos { display: flex; flex-wrap: wrap; align-items: flex-start; padding-top: 16px; min-height: 136px; }
+.tlogo { height: 60px; padding: 0 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.tlogo img, .tlogo .crop { filter: brightness(0) invert(.502); }   /* Figma inner shadow #808080 */
+.crop { position: relative; display: block; overflow: hidden; }
+.crop img { position: absolute; max-width: none; }
+
+/* =========================================================
+   LOGOS – infinite marquee
+   ========================================================= */
+.logos { position: relative; padding-bottom: 72px; }
+.marquee { position: relative; z-index: 1; width: 100%; overflow: hidden; }
+.marquee__track { display: flex; width: max-content; will-change: transform; }
+.marquee__set { display: flex; align-items: flex-start; gap: 48px; padding-right: 48px; }
+.proj { display: flex; align-items: center; justify-content: center; padding: 32px; border-radius: 32px; flex: none; }
+.proj > img { object-fit: cover; }
+.proj__txt { font-family: var(--f-fdisplay); font-weight: 400; font-size: 32px; line-height: 1.2; color: #000; white-space: nowrap; }
+.logos__btn { position: relative; z-index: 1; display: flex; justify-content: center; }
+.link-arrow {
+  display: inline-flex; align-items: center; gap: 16px;
+  padding: 20px 24px; border-radius: 64px;
+  font-family: var(--f-sans); font-weight: 600; font-size: 16px; line-height: 1; color: var(--c-800);
+}
+.link-arrow img { width: 10.5625px; height: 10.5625px; margin: 1.22px; transition: transform .5s var(--ease-out); }
+.link-arrow:hover img { transform: translate(3px, -3px); }
+
+/* =========================================================
+   DNA TABLE – purple highlight follows the cursor
+   ========================================================= */
+.dna { position: relative; padding: 144px 0 128px; }
+.dna__inner { display: flex; flex-direction: column; gap: 64px; }
+.dna__title { width: 760px; margin: 0 auto; text-align: center; }
+.table { position: relative; display: flex; flex-direction: column; border-radius: 32px; }
+.table__hl {
+  position: absolute; left: 0; right: 0; top: 0; height: 135px;
+  border-radius: 32px;
+  background: url("assets/row-hover.png") 0 0 / 100% 100% no-repeat;
+  transition: transform .7s var(--ease-out), height .7s var(--ease-out), opacity .4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.row {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 40px 32px 41px;
+  border-radius: 32px;
+}
+.row::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, rgba(122,85,214,0), rgba(122,85,214,.3) 50%, rgba(122,85,214,0));
+  pointer-events: none;
+}
+.row__title {
+  font-family: var(--f-display); font-weight: 600; font-size: 48px; line-height: 1;
+  letter-spacing: -0.48px; white-space: nowrap; color: var(--c-black);
+  align-self: center;                       /* vertically centred in the row (Ivo) */
+  transition: color .5s ease;
+}
+.row__text { font-weight: 300; font-size: 18px; line-height: 1.5; color: var(--c-black); transition: color .5s ease; }
+.row.is-active .row__title { color: #fff; }
+.row.is-active .row__text { color: rgba(16,14,21,.75); }
+
+/* =========================================================
+   BENEFITS – sticky title (lenis.dev "Why smooth scroll?")
+   ========================================================= */
+.benefits { position: relative; padding: 250px 0 96px; }
+.benefits__inner { display: flex; align-items: flex-start; justify-content: center; gap: 96px; }
+.benefits__left { position: relative; align-self: stretch; width: 506px; flex: none; }
+.benefits__stick { position: absolute; top: -289.32px; bottom: 0; left: .5px; width: 506px; pointer-events: none; }
+.benefits__title {
+  position: sticky; top: 0;
+  height: 554px; padding-bottom: 64px;
+  display: flex; align-items: flex-end; gap: 10px;
+  pointer-events: auto;
+}
+.benefits__title .h2 { position: relative; flex: 1 0 0; }
+.benefits__bg {
+  position: absolute; top: -159.68px; height: 1321px;
+  left: calc(-74px - (var(--bleed) - var(--container)) / 2);
+  width: var(--bleed);
+  background: url("assets/bg-benefits.png") 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.benefits__cards { display: flex; flex-direction: column; gap: 348px; width: 571px; flex: none; }
+.card-b {
+  --stroke: linear-gradient(118.5deg, #fff .4%, var(--c-lav) 48.2%, #fff 98.5%);
+  padding: 65px;
+  display: flex; flex-direction: column; gap: 24px;
+  -webkit-backdrop-filter: blur(15px);
+          backdrop-filter: blur(15px);
+}
+.card-b__title { font-family: var(--f-display); font-weight: 600; font-size: 40px; line-height: 1.2; color: var(--c-800); }
+.card-b__text { font-weight: 300; font-size: 18px; line-height: 1.5; color: rgba(16,14,21,.75); }
+
+/* =========================================================
+   PATHS – 3 cards
+   ========================================================= */
+.paths { position: relative; padding: 128px 0; }
+.paths .container { display: flex; flex-direction: column; gap: 64px; }
+.paths__head { width: 628px; display: flex; flex-direction: column; gap: 32px; }
+.paths__head .h2 { color: var(--c-black); }
+.paths__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; height: 560px; }
+.pcard {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between;
+  padding: 48px; border-radius: 32px; color: #fff;
+}
+.pcard__bg {
+  position: absolute; z-index: -2;
+  left: var(--bx); top: var(--by); width: var(--bw); height: var(--bh);
+  background: url("assets/card-bg.png") 0 0 / 100% 100% no-repeat;
+}
+/* cards stay static as in Figma – only the round arrow button animates */
+.pcard:hover .btn-arrow--glass { --ga: 300deg; --s1: .3%; --s2: 34.4%; --s3: 66.6%; --s4: 100.3%; }
+.pcard .btn-arrow img { transition: transform .6s var(--ease-out); }
+.pcard:hover .btn-arrow img { transform: translate(3px, -3px); }
+.pcard__top { display: flex; align-items: flex-start; justify-content: space-between; width: 100%; }
+.pcard__more { font-family: var(--f-fdisplay); font-weight: 400; font-size: 12px; line-height: 1.2; letter-spacing: .6px; text-transform: uppercase; }
+.pcard__info { display: flex; flex-direction: column; gap: 16px; width: 100%; height: 126px; }
+.pcard__title { font-family: var(--f-display); font-weight: 600; font-size: 32px; line-height: 1.2; }
+.pcard__text { font-weight: 300; font-size: 16px; line-height: 1.5; }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer { position: relative; padding: 96px 0 32px; border-radius: 32px 32px 0 0; color: #fff; }
+.footer__bg {
+  top: -421px; height: 735px;                    /* Figma 712:2049 (frame-clipped) */
+  background: url("assets/bg-footer.png") 0 0 / 100% 100% no-repeat;
+}
+.footer__inner { display: flex; flex-direction: column; gap: 64px; }
+.footer__top { display: flex; align-items: flex-start; justify-content: space-between; }
+.footer__links { display: flex; flex-direction: column; font-family: var(--f-fdisplay); font-size: 16px; line-height: 2; white-space: nowrap; }
+.footer__head { font-family: var(--f-display); font-weight: 600; }
+.footer__links a:hover { opacity: .7; }
+.footer__bottom { display: flex; justify-content: space-between; font-family: var(--f-fdisplay); font-size: 13px; line-height: 2; }
+
+/* =========================================================
+   REVEAL (blur + from below) – driven by Lenis scroll
+   ========================================================= */
+.js [data-reveal]:not([data-reveal="words"]):not([data-reveal="lines"]) {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0);
+  filter: blur(12px);
+  transition: opacity 1.1s var(--ease-out) var(--d, 0s),
+              transform 1.3s var(--ease-out) var(--d, 0s),
+              filter 1.1s var(--ease-out) var(--d, 0s);
+}
+.js [data-reveal].is-in:not([data-reveal="words"]):not([data-reveal="lines"]) { opacity: 1; transform: none; filter: none; }
+
+.w { display: inline-block; white-space: pre; }
+.js [data-reveal="words"] .w {
+  opacity: 0; transform: translate3d(0, .45em, 0); filter: blur(10px);
+  transition: opacity 1s var(--ease-out), transform 1.2s var(--ease-out), filter 1s var(--ease-out);
+  transition-delay: calc(var(--d, 0s) + var(--i) * 70ms);
+}
+.js [data-reveal="words"].is-in .w { opacity: 1; transform: none; filter: blur(0); }
+
+/* lenis.dev style: each line slides up from a mask */
+.ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.ln__i { display: inline-block; }
+.js [data-reveal="lines"] .ln__i {
+  transform: translate3d(0, 110%, 0); filter: blur(6px);
+  transition: transform 1.2s cubic-bezier(.19, 1, .22, 1), filter 1.2s cubic-bezier(.19, 1, .22, 1);
+  transition-delay: calc(var(--i) * 200ms);
+}
+.js [data-reveal="lines"].is-in .ln__i { transform: none; filter: blur(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal], .js [data-reveal] .w, .js [data-reveal] .ln__i { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+}

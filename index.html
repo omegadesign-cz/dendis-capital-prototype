@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dendis Capital – Shaping the future of biotech</title>
+  <meta name="claude:search" content="Interaktivní ukázka homepage investičního fondu zaměřeného na biotech. Fialový hero, otáčivé kolečko oborů s boxem, nekonečný slider log, tabulka hodnot s hover efektem a sticky sekce s kartami. Smooth scroll přes Lenis a reveal animace textů z bluru.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;600&family=Funnel+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav" id="nav">
+  <div class="nav__bar">
+    <a href="#" class="logo" aria-label="Dendis Capital">
+      <span class="logo__word">
+        <img class="is-white" src="assets/logo-word-white.svg" alt="">
+        <img class="is-dark" src="assets/logo-word-dark.svg" alt="">
+      </span>
+      <span class="logo__inner"><img src="assets/logo-mark-inner.svg" alt=""></span>
+      <span class="logo__mark">
+        <img class="is-white" src="assets/logo-mark-white.svg" alt="">
+        <img class="is-dark" src="assets/logo-mark-dark.svg" alt="">
+      </span>
+    </a>
+    <nav class="nav__links">
+      <a href="#onas" style="width:44px">O nás</a>
+      <a href="#" style="width:99px">Pro foundery</a>
+      <a href="#" style="width:151px">Transfer technologií</a>
+      <a href="#portfolio" style="width:64px">Portfolio</a>
+      <a href="#kontakt" style="width:60px">Kontakt</a>
+      <span class="nav__lang">CZ | EN</span>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ============ TEASER ============ -->
+  <section class="teaser" id="top">
+    <div class="teaser__bg" aria-hidden="true"></div>
+    <div class="container teaser__inner">
+      <h1 class="h1" data-reveal="words">Shaping the future<br>of biotech</h1>
+      <p class="teaser__perex" data-reveal style="--d:.25s">Rodinný nadační fond, který se dívá do budoucnosti. Vidíme smysl v rozvoji a podpoře projektů pro příští generace.</p>
+      <div data-reveal style="--d:.4s"><a href="#onas" class="btn btn--light"><span>Více o nás</span></a></div>
+    </div>
+  </section>
+
+  <!-- ============ NUMBERS ============ -->
+  <section class="numbers">
+    <div class="container numbers__inner" data-stagger>
+      <div class="num"><div class="num__in"><p class="num__val">100%</p><p class="num__lbl">vlastní kapitál</p></div></div>
+      <i class="num__div" aria-hidden="true"></i>
+      <div class="num"><div class="num__in"><p class="num__val">17 let</p><p class="num__lbl">budování firmy v oboru</p></div></div>
+      <i class="num__div" aria-hidden="true"></i>
+      <div class="num"><div class="num__in"><p class="num__val">100+</p><p class="num__lbl">firem v portfoliu</p></div></div>
+      <i class="num__div" aria-hidden="true"></i>
+      <div class="num"><div class="num__in"><p class="num__val">10+</p><p class="num__lbl">let investičního horizontu</p></div></div>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section class="story" id="onas">
+    <div class="story__bg" aria-hidden="true"></div>
+    <div class="container story__inner">
+      <div class="story__title">
+        <p class="eyebrow" data-reveal>Příběh zakladatelů</p>
+        <h2 class="h2" data-reveal="words">Investujeme do inovací,<br>které mění životy</h2>
+      </div>
+      <div class="story__text">
+        <div class="story__text-in">
+          <p class="perex" data-reveal>Z malého start-upu jsme vyrostli v zavedenou firmu s mezinárodní obchodní sítí. Naše zkušenosti nyní využíváme k podpoře dalších inovativních projektů kapitálem, odvahou a expertním know-how. Léta vědecké praxe a úspěšný exit vlastní firmy nám přinesly hluboký vhled do oboru, širokou síť užitečných znalostí a kontaktů a pochopení pro to, že věda i život často běží nepředvídatelným směrem. </p>
+          <div data-reveal style="--d:.15s"><a href="#" class="btn btn--dark"><span>Více o nás</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAGS / WHEEL ============ -->
+  <section class="tags">
+    <div class="container tags__inner" id="tags">
+      <div class="wheel" id="wheel" data-reveal>
+        <img class="wheel__arc" src="assets/wheel-arc.svg" alt="" width="123.711" height="719.582">
+        <div class="wheel__labels" id="wheelLabels"></div>
+      </div>
+      <div class="tags__right">
+        <div class="glass tags__box" data-reveal>
+          <div class="tags__head">
+            <h3 class="tags__title" id="tagTitle">MedTech</h3>
+            <div class="tags__btns">
+              <button class="btn-arrow btn-arrow--prev" id="tagPrev" aria-label="Předchozí"><img src="assets/arrow-dark.svg" alt=""></button>
+              <button class="btn-arrow btn-arrow--next" id="tagNext" aria-label="Další"><img src="assets/arrow-dark.svg" alt=""></button>
+            </div>
+          </div>
+          <div class="tags__fade" id="tagBody">
+            <p class="tags__text" id="tagText">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque egestas facilisis. </p>
+            <div class="tags__logos" id="tagLogos"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOGOS MARQUEE ============ -->
+  <section class="logos" id="portfolio">
+    <div class="marquee" data-reveal>
+      <div class="marquee__track" id="marquee">
+        <div class="marquee__set">
+          <div class="proj"><img src="assets/logo-casinvent.png" alt="Casinvent" style="width:178px;height:26.7px"></div>
+          <div class="proj"><span class="crop" style="width:144px;height:32px"><img src="assets/logo-groundcom.png" alt="Groundcom" style="width:119.92%;height:152.27%;left:-9.96%;top:-26.14%"></span></div>
+          <div class="proj"><img src="assets/logo-htg.svg" alt="htg medical" width="98" height="56"></div>
+          <div class="proj"><span class="proj__txt">Allfinity</span></div>
+          <div class="proj"><img src="assets/logo-nuvinka.png" alt="NuvinkaDx" style="width:140px;height:36px"></div>
+          <div class="proj"><img src="assets/logo-alvie.png" alt="Alvie" style="width:114px;height:61px"></div>
+          <div class="proj"><img src="assets/logo-kardi.svg" alt="Kardi Ai" width="142.148" height="37.5069"></div>
+          <div class="proj"><span class="proj__txt">SCOUT</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="logos__btn" data-reveal>
+      <a href="#" class="link-arrow">Portfolio <img src="assets/arrow-purple.svg" alt="" width="10.5625" height="10.5625"></a>
+    </div>
+  </section>
+
+  <!-- ============ DNA TABLE ============ -->
+  <section class="dna">
+    <div class="container dna__inner">
+      <h2 class="h2 dna__title" data-reveal="words">Naše DNA - na čem stojí naše fungování</h2>
+      <div class="table" id="dnaTable" data-stagger>
+        <div class="table__hl" aria-hidden="true"></div>
+        <div class="row is-active"><p class="row__title">Partnerství</p><p class="row__text">nejsme šéfové, ale partneři. Prošlapáváme cestu s vámi, ne za vás. Nabízíme podporu, zkušenosti i kapitál, ale vedení firmy je vaše.</p></div>
+        <div class="row"><p class="row__title">Skin in the game</p><p class="row__text">investujeme vlastní rodinné prostředky, které jsme vydělali. Je v nich naše úsilí a náš čas. Na úspěchu investice nám záleží stejně jako vám.</p></div>
+        <div class="row"><p class="row__title">Trpělivost</p><p class="row__text">svět se možná zrychluje, ale poctivá vědecká práce pořád vyžaduje čas a uvážlivost. Dokážeme přibrzdit tam, kde hrozí náraz</p></div>
+        <div class="row"><p class="row__title">Odvaha vydržet</p><p class="row__text">neúspěch nemá nikdo rád, ale je podstatnou součástí byznysu i vědecké práce. Nepovažujeme neúspěch za selhání a dovedeme projekt podržet i ve chvíli, kdy se mu nedaří.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BENEFITS (sticky, lenis "Why smooth scroll") ============ -->
+  <section class="benefits">
+    <div class="container benefits__inner">
+      <div class="benefits__left">
+        <div class="benefits__stick">
+          <div class="benefits__title">
+            <div class="benefits__bg" aria-hidden="true"></div>
+            <h2 class="h2" data-reveal="lines">Co dostanete kromě peněz</h2>
+          </div>
+        </div>
+      </div>
+      <div class="benefits__cards">
+        <article class="glass card-b" data-reveal><h3 class="card-b__title">Chytré peníze</h3><p class="card-b__text">Perspektivní projekt potřebuje k realizaci víc než jen peníze. Díky naší vlastní realizované cestě a dlouholetým zkušenostem přinášíme do investovaných projektů další klíčové aspekty.</p></article>
+        <article class="glass card-b" data-reveal><h3 class="card-b__title">Znalost oboru</h3><p class="card-b__text">Investujeme tam, kde leží naše expertíza. Dokážeme posoudit projekt z pohledu byznysu i vědy. Všechny naše znalosti jsou vám k dispozici.</p></article>
+        <article class="glass card-b" data-reveal><h3 class="card-b__title">Network</h3><p class="card-b__text">Síť profesních kontaktů je často ten nejcennější asset. Jsme v oboru dlouho a uvědomujeme si důležitost mezioborových vztahů a propojení mezi lidmi. S námi se stáváte součástí této robustní struktury a otvírají se vám dvěře i tam, kde jste netušili, že je máte hledat.</p></article>
+        <article class="glass card-b" data-reveal><h3 class="card-b__title">Pomoc v krizi</h3><p class="card-b__text">Neúspěch považujeme za etapu na cestě. Víme, že cesty k úspěch jsou často klikaté a neděsí nás to. Svoje projekty podržíme i v krizi. Sami jsme mnoho krizí prožili a víme, jak propady řešit.</p></article>
+        <article class="glass card-b" data-reveal><h3 class="card-b__title">Přítel na telefonu</h3><p class="card-b__text">Sami jsme si tuhle cestu prošli. Nezapomněli jsme, jak je často náročná - mentálně i fyzicky. Stojíme vám po boku, když potřebujete radu od někoho, kdo ví, jaké to je. </p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PATHS / CARDS ============ -->
+  <section class="paths" id="kontakt">
+    <div class="container">
+      <div class="paths__head">
+        <p class="eyebrow eyebrow--600" data-reveal>Lorem ipsum</p>
+        <h2 class="h2" data-reveal="words">Najdeme společnou cestu?</h2>
+      </div>
+      <div class="paths__cards" data-stagger>
+        <a href="#" class="pcard" style="--bx:-0.01%;--by:-59.43%;--bw:309.38%;--bh:218.7%">
+          <span class="pcard__bg"></span>
+          <span class="pcard__top"><span class="pcard__more">Více</span><span class="btn-arrow btn-arrow--glass"><img src="assets/arrow-white.svg" alt=""></span></span>
+          <span class="pcard__info"><span class="pcard__title">Founder</span><span class="pcard__text">Vy řídíte svoji společnost, my nabízíme kapitál, know-how, profesní network a znalost prostředí.</span></span>
+        </a>
+        <a href="#" class="pcard" style="--bx:-104.79%;--by:-59.43%;--bw:309.38%;--bh:218.7%">
+          <span class="pcard__bg"></span>
+          <span class="pcard__top"><span class="pcard__more">Více</span><span class="btn-arrow btn-arrow--glass"><img src="assets/arrow-white.svg" alt=""></span></span>
+          <span class="pcard__info"><span class="pcard__title">Spoluinvestor</span><span class="pcard__text">Naše expertíza vám usnadní investice tam, kde vidíte potenciál, ale nejde o vaši odbornost.</span></span>
+        </a>
+        <a href="#" class="pcard" style="--bx:-209.34%;--by:-59.43%;--bw:309.38%;--bh:218.7%">
+          <span class="pcard__bg"></span>
+          <span class="pcard__top"><span class="pcard__more">Více</span><span class="btn-arrow btn-arrow--glass"><img src="assets/arrow-white.svg" alt=""></span></span>
+          <span class="pcard__info"><span class="pcard__title">Transfer</span><span class="pcard__text">Pravidelně pomáháme nápadům z univerzitního prostředí vykročit do světa reálného byznysu. </span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__bg" aria-hidden="true"></div>
+    <div class="container footer__inner">
+      <div class="footer__top">
+        <a href="#" class="logo" aria-label="Dendis Capital">
+          <span class="logo__word"><img class="is-white" src="assets/logo-word-white.svg" alt=""></span>
+          <span class="logo__inner"><img src="assets/logo-mark-inner.svg" alt=""></span>
+          <span class="logo__mark"><img class="is-white" src="assets/logo-mark-white.svg" alt=""></span>
+        </a>
+        <div class="footer__links">
+          <p class="footer__head">Ostatní odkazy</p>
+          <a href="#">Cookies</a>
+          <a href="#">Zpracování osobních údajů</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>DendisCapital©2026</p>
+        <p>made by omegadesign</p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="vendor/lenis.min.js"></script>
+<script src="main.js"></script>
+<script src="shader-sources.js"></script>
+<script src="shader-textures.js"></script>
+<script src="shaders.js"></script>
+</body>
+</html>
