@@ -126,6 +126,41 @@
     </div>
   </section>
 
+  <!-- ============ CO DĚLÁME – horizontal side slider (pinned, driven by vertical scroll) ============ -->
+  <section class="ws" id="cinnost">
+    <div class="container ws__head">
+      <div class="ws__title">
+        <p class="eyebrow eyebrow--600" data-reveal>Co děláme</p>
+        <h2 class="h2" data-reveal="words">Najdete nás všude, kde jsou mladí se skvělými nápady</h2>
+      </div>
+      <div class="ws__perex"><p data-reveal>Miloš Dendis se pravidelně účastní konferencí, panelů a soutěží zaměřených na transfer technologií.</p></div>
+    </div>
+    <div class="ws__wrap" id="wsWrap">
+      <div class="ws__pin">
+        <div class="container">
+          <div class="ws__track" id="wsTrack" data-stagger>
+          <a href="#" class="wcard">
+            <span class="wcard__photo"><img src="assets/slide-1.jpg" alt="" loading="lazy"><span class="btn-arrow btn-arrow--glass wcard__arrow"><img src="assets/arrow-white.svg" alt=""></span></span>
+            <span class="wcard__text"><span class="wcard__title">Start your business</span><span class="wcard__desc">Strukturovaný, prakticky zaměřený program zaměřený na přenos vědeckých poznatků do podnikatelské praxe a komercializaci výzkumu v oblasti life sciences.</span></span>
+          </a>
+          <a href="#" class="wcard">
+            <span class="wcard__photo"><img src="assets/slide-2.jpg" alt="" loading="lazy"><span class="btn-arrow btn-arrow--glass wcard__arrow"><img src="assets/arrow-white.svg" alt=""></span></span>
+            <span class="wcard__text"><span class="wcard__title">Life Science Transfer Academy</span><span class="wcard__desc">Strukturovaný, prakticky zaměřený program zaměřený na přenos vědeckých poznatků do podnikatelské praxe a komercializaci výzkumu v oblasti life sciences.</span></span>
+          </a>
+          <a href="#" class="wcard">
+            <span class="wcard__photo"><img src="assets/slide-3.jpg" alt="" loading="lazy"><span class="btn-arrow btn-arrow--glass wcard__arrow"><img src="assets/arrow-white.svg" alt=""></span></span>
+            <span class="wcard__text"><span class="wcard__title">CTT MU</span><span class="wcard__desc">Centrum pro transfer technologií při Masarykově univerzitě pomáhá studentům i vědcům překročit hranice univerzity a převádět vědu do reálné praxe.</span></span>
+          </a>
+          <a href="#" class="wcard">
+            <span class="wcard__photo"><img src="assets/slide-4.jpg" alt="" loading="lazy"><span class="btn-arrow btn-arrow--glass wcard__arrow"><img src="assets/arrow-white.svg" alt=""></span></span>
+            <span class="wcard__text"><span class="wcard__title">VUT</span><span class="wcard__desc">Oddělení transferu znalostí na VUT podporuje propojení akademického a byznysového prostředí a pomáhá studentům i vědcům s převodem jejich výzkumů do komerční praxe.</span></span>
+          </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ DNA TABLE ============ -->
   <section class="dna">
     <div class="container dna__inner">
@@ -158,6 +193,17 @@
         <article class="glass card-b" data-reveal><h3 class="card-b__title">Pomoc v krizi</h3><p class="card-b__text">Neúspěch považujeme za etapu na cestě. Víme, že cesty k úspěch jsou často klikaté a neděsí nás to. Svoje projekty podržíme i v krizi. Sami jsme mnoho krizí prožili a víme, jak propady řešit.</p></article>
         <article class="glass card-b" data-reveal><h3 class="card-b__title">Přítel na telefonu</h3><p class="card-b__text">Sami jsme si tuhle cestu prošli. Nezapomněli jsme, jak je často náročná - mentálně i fyzicky. Stojíme vám po boku, když potřebujete radu od někoho, kdo ví, jaké to je. </p></article>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ STARTUPY – logo gallery + detail (Flip) ============ -->
+  <section class="startups" id="startupy">
+    <div class="startups__inner">
+      <div class="startups__head">
+        <h2 class="h2" data-reveal="words">Startupy</h2>
+        <p class="perex startups__perex" data-reveal style="--d:.15s">Naše portfolio se rozrůstá postupně. Nespěcháme, protože se umíme dívat daleko. Výnos z úspěšných exitů reivestujeme a vytváříme tak soběstačnou a udržitelnou strukturu.</p>
+      </div>
+      <div class="sgrid" id="sgrid"></div>
     </div>
   </section>
 
@@ -211,6 +257,15 @@
     </div>
   </footer>
 </main>
+
+<div class="sdetail" id="sdetail" role="dialog" aria-modal="true" aria-label="Detail startupu" hidden>
+  <div class="sdetail__logo"></div>
+  <div class="sdetail__content">
+    <p class="sdetail__title"></p>
+    <div class="sdetail__meta"><span class="sdetail__year"></span><span class="sdetail__tags"></span></div>
+    <p class="sdetail__desc"></p>
+  </div>
+</div>
 
 <script src="vendor/lenis.min.js"></script>
 <script src="main.js"></script>

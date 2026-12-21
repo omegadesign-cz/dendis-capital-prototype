@@ -492,3 +492,106 @@ img { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal], .js [data-reveal] .w, .js [data-reveal] .ln__i { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
 }
+
+/* =========================================================
+   CO DĚLÁME – side slider (Figma 733:2151 "5 boxes")
+   pinned while vertical scroll moves the track sideways
+   ========================================================= */
+.ws { position: relative; padding: 128px 0; }
+.ws__head { display: flex; flex-direction: column; gap: 64px; background: #fff; }
+.ws__title { display: flex; flex-direction: column; gap: 32px; }
+.ws__title .h2 { width: 758px; }
+.ws__perex { display: flex; justify-content: flex-end; }
+.ws__perex p { width: 539px; font-family: var(--f-sans); font-weight: 300; font-size: 20px; line-height: 1.5; color: rgba(16,14,21,.75); }
+.ws__wrap { position: relative; margin-top: 128px; }          /* height set by JS = card height + scroll length */
+.ws__pin { position: sticky; top: calc(50vh - 259.5px); }    /* boxes pin in the middle of the viewport */
+.ws__track { display: flex; gap: 20px; width: max-content; will-change: transform; }
+.wcard {
+  position: relative; flex: none;
+  width: 581px; height: 519px;
+  display: flex; flex-direction: column;
+  border: 1px solid #fff; border-radius: 24px;
+  background:
+    radial-gradient(closest-side, rgba(255,255,255,0), rgba(255,255,255,.5)),
+    rgba(159,159,159,.07);
+}
+.wcard__photo { position: relative; flex: 1 1 auto; min-height: 0; border-radius: 24px; overflow: hidden; isolation: isolate; }
+.wcard__photo > img { width: 100%; height: 100%; object-fit: cover; border-radius: 24px; transition: transform 1.2s var(--ease-out); }
+.wcard__photo::after {                                     /* demo: white veil on hover */
+  content: ""; position: absolute; inset: 0; background: #fff; opacity: 0;
+  transition: opacity .6s cubic-bezier(.19,1,.22,1);
+}
+.wcard__arrow {
+  position: absolute; right: 32px; bottom: 32px; z-index: 1;
+  opacity: 0; transform: scale(.33);
+  transition: opacity .6s cubic-bezier(.19,1,.22,1), transform .6s cubic-bezier(.19,1,.22,1),
+              --ga 1.25s var(--ease-figma-slow), --s1 1.25s var(--ease-figma-slow), --s2 1.25s var(--ease-figma-slow),
+              --s3 1.25s var(--ease-figma-slow), --s4 1.25s var(--ease-figma-slow);
+  background: rgba(122,85,214,.35);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.wcard__arrow img { transition: transform .6s var(--ease-out); }
+.wcard:hover .wcard__photo::after { opacity: .35; }
+.wcard:hover .wcard__photo > img { transform: scale(1.03); }
+.wcard:hover .wcard__arrow { opacity: 1; transform: scale(1); --ga: 300deg; }
+.wcard:hover .wcard__arrow img { transform: translate(2px, -2px); }
+.wcard__text { display: flex; flex-direction: column; gap: 16px; padding: 32px; }
+.wcard__title { font-family: var(--f-fdisplay); font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--c-800); }
+.wcard__desc { font-weight: 300; font-size: 16px; line-height: 1.5; color: rgba(0,0,0,.75); }
+
+/* =========================================================
+   STARTUPY – logo gallery + detail card (Figma 733:2177)
+   ========================================================= */
+.startups { position: relative; padding: 96px 0 128px; }
+.startups__inner { width: 1052px; margin: 0 auto; display: flex; flex-direction: column; gap: 96px; }
+.startups__head { display: flex; gap: 10px; align-items: flex-start; }
+.startups__head > * { flex: 1 1 0; min-width: 0; }
+.startups__perex { padding-top: 6px; color: rgba(16,14,21,.75); }
+.sgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.scell { display: flex; }
+.stile, .sdetail {
+  border: 1px solid #fff; border-radius: 24px;
+  background:
+    radial-gradient(closest-side, rgba(255,255,255,0), rgba(255,255,255,.5)),
+    rgba(159,159,159,.07);
+  box-shadow: 0 0 50px rgba(0,0,0,.03);
+  -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px);
+}
+.stile {
+  width: 100%; min-height: 122px; padding: 32px;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .5s var(--ease-out);
+}
+.stile:focus-visible { outline: 2px solid var(--c-600); outline-offset: 3px; }
+.slogo { display: flex; align-items: center; justify-content: center; }
+.slogo img { object-fit: cover; }
+.slogo .proj__txt { font-size: 32px; }
+.stile .slogo { transition: transform .6s var(--ease-out); }
+.stile:hover .slogo { transform: scale(1.05); }
+
+.sdetail {
+  position: fixed; z-index: 60; top: 0; left: 0;
+  overflow: hidden; cursor: pointer;
+  background: rgba(247,247,250,.96);                  /* opaque enough to read over the page */
+  box-shadow: 0 30px 80px rgba(16,14,21,.12), 0 0 50px rgba(0,0,0,.03);
+}
+.sdetail[hidden] { display: block; visibility: hidden; }
+.sdetail__logo { display: flex; align-items: center; justify-content: center; padding: 32px; }
+.sdetail__content { padding: 0 40px 40px; display: flex; flex-direction: column; gap: 16px; }
+.sdetail__title { font-family: var(--f-display); font-weight: 600; font-size: 32px; line-height: 1.2; color: var(--c-black); }
+.sdetail__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.sdetail__year { font-family: var(--f-fdisplay); font-weight: 300; font-size: 16px; line-height: 1.2; color: var(--c-800); margin-right: 8px; }
+.sdetail__tags { display: flex; gap: 8px; }
+.stag {
+  font-family: var(--f-fdisplay); font-weight: 400; font-size: 12px; line-height: 1.2;
+  letter-spacing: .6px; text-transform: uppercase; color: var(--c-800);
+  padding: 7px 12px; border-radius: 64px;
+  background: rgba(122,85,214,.08); border: 1px solid rgba(122,85,214,.18);
+}
+.sdetail__desc { font-weight: 300; font-size: 16px; line-height: 1.5; color: rgba(16,14,21,.75); }
+.sdetail__content > * { opacity: 0; transform: translateY(16px); filter: blur(6px);
+  transition: opacity .45s var(--ease-out), transform .6s var(--ease-out), filter .45s var(--ease-out); }
+.sdetail.is-open .sdetail__content > * { opacity: 1; transform: none; filter: none; }
+.sdetail.is-open .sdetail__content > :nth-child(1) { transition-delay: .32s; }
+.sdetail.is-open .sdetail__content > :nth-child(2) { transition-delay: .4s; }
+.sdetail.is-open .sdetail__content > :nth-child(3) { transition-delay: .48s; }
