@@ -420,8 +420,11 @@ img { display: block; }
    ========================================================= */
 .paths { position: relative; padding: 128px 0; }
 .paths .container { display: flex; flex-direction: column; gap: 64px; }
-.paths__head { width: 628px; display: flex; flex-direction: column; gap: 32px; }
+.paths__head { display: grid; grid-template-columns: 628px 628px; column-gap: 64px; }
+.paths__title { display: flex; flex-direction: column; gap: 32px; }
 .paths__head .h2 { color: var(--c-black); }
+.paths__perex { display: flex; align-items: flex-end; justify-content: flex-end; padding: 10px; }
+.paths__perex p { width: 540px; font-family: var(--f-sans); font-weight: 400; font-size: 16px; line-height: 1.5; color: var(--c-black); }
 .paths__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; height: 560px; }
 .pcard {
   position: relative; overflow: hidden; isolation: isolate;

@@ -150,11 +150,11 @@
   };
   const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque egestas facilisis. ';
   const CATS = [
-    { name: 'Tech',      text: LOREM, logos: ['groundcom', 'alvie', 'casinvent'] },
+    { name: 'Life science', text: LOREM, logos: ['groundcom', 'alvie', 'casinvent'] },
     { name: 'SpaceTech', text: LOREM, logos: ['casinvent', 'nuvinka'] },
-    { name: 'MedTech',   text: LOREM, logos: ['casinvent', 'groundcom', 'nuvinka', 'alvie'] },
+    { name: 'MedTech',   text: 'Posouváme hranice medicíny', logos: ['casinvent', 'groundcom', 'nuvinka', 'alvie'] },
     { name: 'BioTech',   text: LOREM, logos: ['nuvinka', 'alvie', 'groundcom'] },
-    { name: 'FoodTech',  text: LOREM, logos: ['alvie', 'casinvent'] },
+    { name: 'Healthcare', text: LOREM, logos: ['alvie', 'casinvent'] },
   ];
   const N = CATS.length;
   // Figma slot geometry (wheel__labels space): unrotated left edge, box centre Y, rotation
@@ -163,7 +163,7 @@
     cy:  [-110, 44.36, 176.9, 330.39, 488.78, 653.07, 830],
     rot: [-23, -15, -7, 0, 7, 15, 23],
   };
-  const WIDTH = { Tech: 108.53, SpaceTech: 212.7, MedTech: 196, BioTech: 189.6, FoodTech: 294.21 };
+  const WIDTH = { 'Life science': 248.33, SpaceTech: 212.7, MedTech: 196, BioTech: 189.6, Healthcare: 294.21 };
   const slot = (arr, k) => {
     const f = Math.max(-3, Math.min(3, k)) + 3, i = Math.min(5, Math.floor(f)), t = f - i;
     return arr[i] + (arr[i + 1] - arr[i]) * t;
